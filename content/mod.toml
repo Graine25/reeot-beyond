@@ -1,0 +1,132 @@
+#---------------------------------------------------------------------------------------
+# mod.toml
+#
+# Tells the game what this mod is, what the player can set, and which suits it brings.
+# The game reads it at each start.
+#
+# HOW A SUIT IN HERE IS MADE
+#      1) A model of the game:       base in [[suit]]
+#      2) A surface of its own:      shader in [[suit.material]]. The code is in shaders/
+#      3) Fewer poses in a second:   pose_rate in [[suit]]
+#
+#      The game builds the suit from the player's own copy, so nothing of it is in here.
+#
+#      When something is wrong, the page Options > Mods and the log say what and where.
+#
+# Beyond, a mod for EdgeOfTimeRecomp's 2.0 update.
+#---------------------------------------------------------------------------------------
+
+[mod]
+# Small letters, digits and _. Never change it later: the settings and the suit of the
+# player hang on it
+id = "reeot_beyond"
+# What the player sees
+name = "Beyond"
+# Raise it with each release. The game offers an update when the one online is higher
+version = "1.0.0"
+author = "EdgeOfTimeRecomp"
+description = "PBP and MBO, two suits like out of a comic: bright colors, shadows of black ink, and 18 poses in a second. Put them on in the Bonus Gallery"
+# The interface of the game that the mod needs. 2.7 has [[suit]] and [[shader]]
+api = "2.7"
+# Its first icon on the Mods page
+kind = "suit"
+
+#---------------------------------------------------------------------------------------
+# The settings. Each [[setting]] is a row on the page of the mod.
+#
+#      name      - For the parts below, and for the config file: mod.reeot_beyond.pbp_fps
+#      label     - Name of the row
+#      default   - With a point it is a number, and with min and max a slider
+#      min, max  - Its ends. At 60 a suit moves as smoothly as all others
+#      step      - How far one press moves it
+#      help      - Stands beside the row. Say what the player sees change
+#---------------------------------------------------------------------------------------
+
+[[setting]]
+name = "pbp_fps"
+label = "PBP Frame Rate"
+default = 18.0
+min = 6.0
+max = 60.0
+step = 1.0
+unit = "FPS"
+help = "How many poses PBP takes in a second. 18 looks drawn by hand, and 60 is as smooth as every other suit. The game itself stays as fast as before"
+
+[[setting]]
+name = "mbo_fps"
+label = "MBO Frame Rate"
+default = 18.0
+min = 6.0
+max = 60.0
+step = 1.0
+unit = "FPS"
+help = "How many poses MBO takes in a second. 18 looks drawn by hand, and 60 is as smooth as every other suit. The game itself stays as fast as before"
+
+#---------------------------------------------------------------------------------------
+# The suits.
+#
+#      name       - Never change it later: the save remembers the suit by it
+#      hero       - "amazing" or "2099"
+#      base       - The model of the game that he wears
+#      torn       - The models for when the story tears it, the least torn first
+#      card       - Its picture in the gallery
+#      pose_rate  - Poses in a second while he wears it
+#---------------------------------------------------------------------------------------
+
+[[suit]]
+name = "pbp"
+hero = "amazing"
+base = "SpiderManAmazing"
+torn = ["SpiderManAmazing_State03", "SpiderManAmazing_State05", "SpiderManAmazing_State07"]
+title = "PBP"
+description = "The suit you know, in fresh ink. Red, blue, and shadows to fall into."
+card = "cards/pbp.png"
+pose_rate = { setting = "pbp_fps" }
+
+[[suit.material]]
+name = "SMA_State_00"
+shader = "comic"
+params = { accent = [0.1, 0.7, 1.0] }
+
+# Only the last torn model has these two, where the mask is open. The hair is cut out of its
+# picture, so everything below half of the alpha is a hole
+[[suit.material]]
+name = "SMA_EarInvisible"
+shader = "comic"
+params = { accent = [0.1, 0.7, 1.0] }
+
+[[suit.material]]
+name = "SMA_HairInvisible"
+shader = "comic"
+holes = 0.5
+params = { accent = [0.1, 0.7, 1.0] }
+
+[[suit]]
+name = "mbo"
+hero = "2099"
+base = "SpiderMan2099"
+title = "MBO"
+description = "The suit of 2099, straight off the printing press."
+card = "cards/mbo.png"
+pose_rate = { setting = "mbo_fps" }
+
+# Little of his body looks up when the camera is low, so he gets more ink
+[[suit.material]]
+name = "SMFuturBody"
+shader = "comic"
+params = { accent = [1.0, 0.1, 0.45], shade = 0.85 }
+
+# The wings that open when he falls. They can have pictures, but no shader
+[[suit.material]]
+name = "SMFuturWingsHidden_Sub_SMFuturW"
+color = "textures/wing.png"
+
+#---------------------------------------------------------------------------------------
+# The shader. The top of its file says what each of the params does. A material above can
+# give its own numbers.
+#---------------------------------------------------------------------------------------
+[[shader]]
+name = "comic"
+file = "shaders/comic.hlsl"
+surface_version = 1
+params = { accent = [1.0, 1.0, 1.0], pop = 6.0, shade = 0.7, dots = 170.0 }
