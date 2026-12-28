@@ -6,8 +6,8 @@ ink, and 18 poses in a second.
 - **PBP**, the original Amazing suit, with all its torn states
 - **MBO**, the original 2099 suit
 
-Put them on in the **Bonus Gallery**, where they stand at the end of the line. The frame rate of each suit is in
-**Options > Mods**.
+Put them on in the **Bonus Gallery**: PBP stands at the end of **Amazing's Suits**, and MBO at the end of **2099's Suits**.
+The frame rate of each suit is in **Options > Mods**.
 
 ## Install
 
