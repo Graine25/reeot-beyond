@@ -1,6 +1,6 @@
 # Beyond
 
-A mod for EdgeOfTimeRecomp's 2.0 update. Two suits with comic shaders and shadows, with adjustable framereates (default 18 steps).
+A mod for EdgeOfTimeRecomp's 2.0 update. Two suits with comic shaders and shadows, with adjustable framerates (default 18 steps).
 
 Both are in the **Bonus Gallery**, at the end of **Amazing's Suits** and **2099's Suits**. Their settings are in
 **Options > Mods**.
