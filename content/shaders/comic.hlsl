@@ -1,7 +1,7 @@
 // accent  color of the line around the dark side
 // pop     how pure the colors are, 1 is as in the picture
-// shade   how much of the body is ink, 0 to about 1.2
-// dots    rows of dots on the screen
+// shade   how much of the body is ink, in percent
+// dots    1 with dots, 0 without
 // ink     how dark the shadows are, in percent
 
 static const float3 kUp = float3(0.0, 1.0, 0.0);
@@ -9,6 +9,8 @@ static const float kPaint = 0.9;
 static const float kSkin = 1.4;
 static const float kSide = 0.6;
 static const float kDotShare = 0.25;
+static const float kDotRows = 170.0;
+static const float kMostShade = 1.25;
 static const float kLineWidth = 0.22;
 
 float GetBrightness(float3 c) {
@@ -22,8 +24,8 @@ float Cut(float border, float value) {
 
 float GetDots(SurfaceInput i) {
   const float2x2 slant = float2x2(0.8, 0.6, -0.6, 0.8);
-  const float2 place = mul(i.pixel / i.screen.y * dots, slant);
-  return saturate(1.0 - 1.4 * length(frac(place) - 0.5));
+  const float2 place = mul(i.pixel / i.screen.y * kDotRows, slant);
+  return dots * saturate(1.0 - 1.4 * length(frac(place) - 0.5));
 }
 
 // Flat colors: one bright tone for each, and black for the web lines
@@ -52,8 +54,9 @@ void GetLight(SurfaceInput i, Surface s, LightInput l, inout float3 color) {
   const float is_there = smoothstep(0.03, 0.08, lamps + GetBrightness(l.ambient));
   const float light = (above + 0.25 * saturate(share / 0.3)) * is_there;
 
-  const float is_lit = Cut(shade + kDotShare * GetDots(i), light);
-  const float is_bright = Cut(shade + 0.45, light);
+  const float border = shade / 100.0 * kMostShade;
+  const float is_lit = shade > 0.0 ? Cut(border + kDotShare * GetDots(i), light) : 1.0;
+  const float is_bright = Cut(border + 0.45, light);
   const float shadow = (1.0 - is_lit) * ink / 100.0;
   color = lerp(s.color, saturate(s.color * 1.15 + 0.12), is_bright * 0.6) * (1.0 - shadow);
   color += accent * Cut(1.0 - kLineWidth, 1.0 - l.facing) * shadow;

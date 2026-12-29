@@ -1,17 +1,13 @@
 # Beyond
 
-A mod for EdgeOfTimeRecomp's 2.0 update. It adds two suits that look like out of a comic: bright colors, shadows of black
-ink, and 18 poses in a second.
-
-- **PBP**, the original Amazing suit, with all its torn states
-- **MBO**, the original 2099 suit
+A mod for EdgeOfTimeRecomp's 2.0 update. Two suits with comic shaders and shadows, with adjustable framereates (default 18 steps).
 
 Both are in the **Bonus Gallery**, at the end of **Amazing's Suits** and **2099's Suits**. Their settings are in
 **Options > Mods**.
 
 ## Install
 
-Put the folder `reeot_beyond` into the folder `mods` of the game. It needs version 2.0.12 or newer.
+Put the folder `reeot_beyond` into the folder `mods` of the game.
 
 ## Build
 
@@ -22,7 +18,7 @@ cmake --build build
 
 The mod is then in `build/mods/reeot_beyond`. It takes the suits from the game of whoever plays it.
 
-To change the suits, take them out of your own game first:
+This mod accesses content from the original game, hence the build process requires you to extract the necessary content before building.
 
 ```powershell
 cmake -B build -DREEOT_GAME_DATA=<folder of your game>

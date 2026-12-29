@@ -29,6 +29,28 @@ unit = "%"
 help = "How dark the shadows on PBP are. 100 is black ink, and 0 has no shadows at all"
 
 [[setting]]
+name = "pbp_shade"
+label = "PBP Shade"
+default = 56.0
+min = 0.0
+max = 100.0
+step = 4.0
+unit = "%"
+help = "How much of PBP lies in shadow. 0 is all paint, and 100 is all ink"
+
+[[setting]]
+name = "pbp_dots"
+label = "PBP Dots"
+default = true
+help = "Dots along the edge of the shadows on PBP, as in an old comic"
+
+[[setting]]
+name = "pbp_accent"
+label = "PBP Accent"
+default = "#53d9ff"
+help = "The color of the line around the dark side of PBP"
+
+[[setting]]
 name = "mbo_fps"
 label = "MBO Frame Rate"
 default = 18.0
@@ -48,6 +70,28 @@ step = 5.0
 unit = "%"
 help = "How dark the shadows on MBO are. 100 is black ink, and 0 has no shadows at all"
 
+[[setting]]
+name = "mbo_shade"
+label = "MBO Shade"
+default = 68.0
+min = 0.0
+max = 100.0
+step = 4.0
+unit = "%"
+help = "How much of MBO lies in shadow. 0 is all paint, and 100 is all ink"
+
+[[setting]]
+name = "mbo_dots"
+label = "MBO Dots"
+default = true
+help = "Dots along the edge of the shadows on MBO, as in an old comic"
+
+[[setting]]
+name = "mbo_accent"
+label = "MBO Accent"
+default = "#ff53b3"
+help = "The color of the line around the dark side of MBO"
+
 [[suit]]
 name = "pbp"
 hero = "amazing"
@@ -62,19 +106,28 @@ pose_rate = { setting = "pbp_fps" }
 [[suit.material]]
 name = "SMA_State_00"
 shader = "comic"
-params = { accent = [0.1, 0.7, 1.0], ink = { setting = "pbp_shadows" } }
+params.accent = { setting = "pbp_accent" }
+params.shade = { setting = "pbp_shade" }
+params.dots = { setting = "pbp_dots" }
+params.ink = { setting = "pbp_shadows" }
 
 # Only on the last torn model, where the mask is open
 [[suit.material]]
 name = "SMA_EarInvisible"
 shader = "comic"
-params = { accent = [0.1, 0.7, 1.0], ink = { setting = "pbp_shadows" } }
+params.accent = { setting = "pbp_accent" }
+params.shade = { setting = "pbp_shade" }
+params.dots = { setting = "pbp_dots" }
+params.ink = { setting = "pbp_shadows" }
 
 [[suit.material]]
 name = "SMA_HairInvisible"
 shader = "comic"
 holes = 0.5
-params = { accent = [0.1, 0.7, 1.0], ink = { setting = "pbp_shadows" } }
+params.accent = { setting = "pbp_accent" }
+params.shade = { setting = "pbp_shade" }
+params.dots = { setting = "pbp_dots" }
+params.ink = { setting = "pbp_shadows" }
 
 [[suit]]
 name = "mbo"
@@ -89,7 +142,10 @@ pose_rate = { setting = "mbo_fps" }
 [[suit.material]]
 name = "SMFuturBody"
 shader = "comic"
-params = { accent = [1.0, 0.1, 0.45], shade = 0.85, ink = { setting = "mbo_shadows" } }
+params.accent = { setting = "mbo_accent" }
+params.shade = { setting = "mbo_shade" }
+params.dots = { setting = "mbo_dots" }
+params.ink = { setting = "mbo_shadows" }
 
 # The wings can have a picture, but no shader
 [[suit.material]]
@@ -100,4 +156,4 @@ color = "textures/wing.png"
 name = "comic"
 file = "shaders/comic.hlsl"
 surface_version = 1
-params = { accent = [1.0, 1.0, 1.0], pop = 6.0, shade = 0.7, dots = 170.0, ink = 100.0 }
+params = { accent = [1.0, 1.0, 1.0], pop = 6.0, shade = 56.0, dots = 1.0, ink = 100.0 }
