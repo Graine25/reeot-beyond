@@ -1,0 +1,103 @@
+[mod]
+# Settings and saves go by the id and the names of the suits, so never change those
+id = "reeot_beyond"
+name = "Beyond"
+version = "1.1.0"
+author = "EdgeOfTimeRecomp"
+description = "PBP and MBO, two suits like out of a comic: bright colors, shadows of black ink, and 18 poses in a second. Put them on in the Bonus Gallery"
+api = "2.8"
+kind = "suit"
+
+[[setting]]
+name = "pbp_fps"
+label = "PBP Frame Rate"
+default = 18.0
+min = 6.0
+max = 60.0
+step = 1.0
+unit = "FPS"
+help = "How many poses PBP takes in a second. 18 looks drawn by hand, and 60 is as smooth as every other suit. The game itself stays as fast as before"
+
+[[setting]]
+name = "pbp_shadows"
+label = "PBP Shadow Darkness"
+default = 100.0
+min = 0.0
+max = 100.0
+step = 5.0
+unit = "%"
+help = "How dark the shadows on PBP are. 100 is black ink, and 0 has no shadows at all"
+
+[[setting]]
+name = "mbo_fps"
+label = "MBO Frame Rate"
+default = 18.0
+min = 6.0
+max = 60.0
+step = 1.0
+unit = "FPS"
+help = "How many poses MBO takes in a second. 18 looks drawn by hand, and 60 is as smooth as every other suit. The game itself stays as fast as before"
+
+[[setting]]
+name = "mbo_shadows"
+label = "MBO Shadow Darkness"
+default = 100.0
+min = 0.0
+max = 100.0
+step = 5.0
+unit = "%"
+help = "How dark the shadows on MBO are. 100 is black ink, and 0 has no shadows at all"
+
+[[suit]]
+name = "pbp"
+hero = "amazing"
+base = "SpiderManAmazing"
+package = "suits/beyond.pkz"
+torn = ["SpiderManAmazing_State03", "SpiderManAmazing_State05", "SpiderManAmazing_State07"]
+title = "PBP"
+description = "The suit you know, in fresh ink. Red, blue, and shadows to fall into."
+card = "cards/pbp.png"
+pose_rate = { setting = "pbp_fps" }
+
+[[suit.material]]
+name = "SMA_State_00"
+shader = "comic"
+params = { accent = [0.1, 0.7, 1.0], ink = { setting = "pbp_shadows" } }
+
+# Only on the last torn model, where the mask is open
+[[suit.material]]
+name = "SMA_EarInvisible"
+shader = "comic"
+params = { accent = [0.1, 0.7, 1.0], ink = { setting = "pbp_shadows" } }
+
+[[suit.material]]
+name = "SMA_HairInvisible"
+shader = "comic"
+holes = 0.5
+params = { accent = [0.1, 0.7, 1.0], ink = { setting = "pbp_shadows" } }
+
+[[suit]]
+name = "mbo"
+hero = "2099"
+base = "SpiderMan2099"
+package = "suits/beyond.pkz"
+title = "MBO"
+description = "The suit of 2099, straight off the printing press."
+card = "cards/mbo.png"
+pose_rate = { setting = "mbo_fps" }
+
+[[suit.material]]
+name = "SMFuturBody"
+shader = "comic"
+params = { accent = [1.0, 0.1, 0.45], shade = 0.85, ink = { setting = "mbo_shadows" } }
+
+# The wings can have a picture, but no shader
+[[suit.material]]
+name = "SMFuturWingsHidden_Sub_SMFuturW"
+color = "textures/wing.png"
+
+[[shader]]
+name = "comic"
+file = "shaders/comic.hlsl"
+surface_version = 1
+params = { accent = [1.0, 1.0, 1.0], pop = 6.0, shade = 0.7, dots = 170.0, ink = 100.0 }
