@@ -1,30 +1,39 @@
-// Makes beyond.pkz from assets/
+// Makes reeot_beyond.pkz from the files of the mod and assets/
 
 #include <cstdio>
 
-#include "Package/PKChunkBuilders.h"
-#include "Package/PKPackage.h"
+#include "Resource/RZBinaryData.h"
 #include "Resource/RZModelFiles.h"
+#include "Resource/RZTexture.h"
 
 using namespace PKChunkBuilders;
 
 int main(int argc, char** argv) try {
+  const std::string files = argv[1];
+  const std::string assets = argv[2];
+
   PKPackage pak = PKPackage();
-  pak.insert(PackageRoot(0, "Beyond"));
+  pak.insert(PackageRoot(0, "reeot_beyond", "reeot_pack"));
 
-  // Textures first, the models look for them
-  pak.last().insert(EmptyLibrary(Gen_TextureLibrary, 2));
-  for (const CMChunk& texture : RZModelFiles::LoadTextures(argv[1])) {
-    pak.last().last().insert(texture);
+  for (const CMChunk& texture : RZModelFiles::LoadTextures(assets)) {
+    Library(pak, Gen_TextureLibrary).insert(texture);
+  }
+  for (const char* name : {"Gallery_AltSuit_SelectionPBP_DA", "Gallery_AltSuit_SelectionMBO_DA",
+                           "SM99_SpidermanWingsMBO_D"}) {
+    const RZTexture texture = RZTexture::FromFile(files + "/textures/" + name + ".png");
+    Library(pak, Gen_TextureLibrary).insert(texture.Build());
   }
 
-  pak.last().insert(EmptyLibrary(Gen_GeometryLibrary, 3));
-  for (const CMChunk& model : RZModelFiles::LoadModels(argv[1])) {
-    pak.last().last().insert(model);
+  for (const CMChunk& model : RZModelFiles::LoadModels(assets)) {
+    Library(pak, Gen_GeometryLibrary).insert(model);
   }
+  Library(pak, Gen_HierarchyLibrary).insert(RZModelFiles::LoadSkeleton(assets));
+
+  Library(pak, Gen_BinaryDataLibrary)
+      .insert(RZBinaryData::FromFile(files, "shaders/comic.hlsl").Build());
 
   Link(pak);
-  pak.WriteToFile(argv[2], true);
+  pak.WriteToFile(argv[3], true);
   return 0;
 } catch (const std::exception& error) {
   std::puts(error.what());

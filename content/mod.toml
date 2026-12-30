@@ -2,10 +2,10 @@
 # Settings and saves go by the id and the names of the suits, so never change those
 id = "reeot_beyond"
 name = "Beyond"
-version = "1.1.0"
+version = "1.2.0"
 author = "EdgeOfTimeRecomp"
 description = "PBP and MBO, two suits like out of a comic: bright colors, shadows of black ink, and 18 poses in a second. Put them on in the Bonus Gallery"
-api = "2.8"
+api = "2.9"
 kind = "suit"
 
 [[setting]]
@@ -96,11 +96,11 @@ help = "The color of the line around the dark side of MBO"
 name = "pbp"
 hero = "amazing"
 base = "SpiderManAmazing"
-package = "suits/beyond.pkz"
+package = "reeot_beyond.pkz"
 torn = ["SpiderManAmazing_State03", "SpiderManAmazing_State05", "SpiderManAmazing_State07"]
 title = "PBP"
 description = "The suit you know, in fresh ink. Red, blue, and shadows to fall into."
-card = "cards/pbp.png"
+card = "textures/Gallery_AltSuit_SelectionPBP_DA.png"
 pose_rate = { setting = "pbp_fps" }
 
 [[suit.material]]
@@ -133,10 +133,10 @@ params.ink = { setting = "pbp_shadows" }
 name = "mbo"
 hero = "2099"
 base = "SpiderMan2099"
-package = "suits/beyond.pkz"
+package = "reeot_beyond.pkz"
 title = "MBO"
 description = "The suit of 2099, straight off the printing press."
-card = "cards/mbo.png"
+card = "textures/Gallery_AltSuit_SelectionMBO_DA.png"
 pose_rate = { setting = "mbo_fps" }
 
 [[suit.material]]
@@ -150,7 +150,7 @@ params.ink = { setting = "mbo_shadows" }
 # The wings can have a picture, but no shader
 [[suit.material]]
 name = "SMFuturWingsHidden_Sub_SMFuturW"
-color = "textures/wing.png"
+color = "textures/SM99_SpidermanWingsMBO_D.png"
 
 [[shader]]
 name = "comic"
