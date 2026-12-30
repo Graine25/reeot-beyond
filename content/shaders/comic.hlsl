@@ -1,3 +1,4 @@
+// bright  1 for paint and ink, 0 for the light of the room as on every other suit
 // accent  color of the line around the dark side
 // pop     how pure the colors are, 1 is as in the picture
 // shade   how much of the body is ink, in percent
@@ -30,6 +31,9 @@ float GetDots(SurfaceInput i) {
 
 // Flat colors: one bright tone for each, and black for the web lines
 void GetSurface(SurfaceInput i, inout Surface s) {
+  if (bright < 0.5) {
+    return;
+  }
   const float most = max(s.color.r, max(s.color.g, s.color.b));
   const float least = min(s.color.r, min(s.color.g, s.color.b));
   const float3 hue = s.color / max(most, 0.001);
@@ -47,6 +51,9 @@ void GetSurface(SurfaceInput i, inout Surface s) {
 // Paint or ink, nothing between. Uses the share of the light and not its strength, so a suit
 // has both in every room
 void GetLight(SurfaceInput i, Surface s, LightInput l, inout float3 color) {
+  if (bright < 0.5) {
+    return;
+  }
   const float lamps = GetBrightness(l.lamps);
   const float share = l.highlight / max(lamps, 0.001);
   const float3 side = normalize(cross(kUp, i.view) + 0.0001);
